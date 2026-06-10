@@ -5,6 +5,7 @@ import { Patient } from '../models/Patient';
 import { authenticate, AuthRequest } from '../middleware/auth';
 import { runDiagnosticEngine } from '../services/diagnosticEngine';
 import { preAudit, postAudit } from '../middleware/auditLogger';
+import { logger } from '../utils/logger';
 
 const router = Router();
 router.use(authenticate);
@@ -123,6 +124,7 @@ router.patch('/:id', preAudit, postAudit('Assessment', 'update'), async (req: Au
     await assessment.populate('patient', 'firstName lastName patientId dateOfBirth gender');
     res.json(assessment);
   } catch (err) {
+    logger.error('Failed to update assessment:', err);
     res.status(500).json({ error: 'Failed to update assessment' });
   }
 });

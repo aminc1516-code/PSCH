@@ -4,6 +4,7 @@ import { Patient } from '../models/Patient';
 import { Assessment } from '../models/Assessment';
 import { authenticate, AuthRequest } from '../middleware/auth';
 import { preAudit, postAudit } from '../middleware/auditLogger';
+import { logger } from '../utils/logger';
 
 const router = Router();
 router.use(authenticate);
@@ -116,7 +117,8 @@ router.patch('/:id', preAudit, postAudit('Patient', 'update'), async (req: AuthR
       return;
     }
     res.json(patient);
-  } catch {
+  } catch (err) {
+    logger.error('Failed to update patient:', err);
     res.status(500).json({ error: 'Failed to update patient' });
   }
 });

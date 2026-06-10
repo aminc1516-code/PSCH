@@ -16,6 +16,7 @@ import auditLogRoutes from './routes/auditLogs';
 dotenv.config();
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 5000;
 
 // Security middleware
@@ -28,9 +29,10 @@ app.use(cors({
 }));
 
 // Rate limiting
+const isProd = process.env.NODE_ENV === 'production';
 const limiter = rateLimit({
   windowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS || '900000'),
-  max: parseInt(process.env.RATE_LIMIT_MAX || '100'),
+  max: parseInt(process.env.RATE_LIMIT_MAX || (isProd ? '100' : '10000')),
   message: { error: 'Too many requests, please try again later.' },
 });
 app.use('/api/', limiter);
