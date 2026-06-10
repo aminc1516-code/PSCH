@@ -1,0 +1,147 @@
+import { DiagnosisDefinition } from '../../types';
+
+export const ANXIETY_DIAGNOSES: DiagnosisDefinition[] = [
+  {
+    code: '6B00', name: 'Generalised Anxiety Disorder',
+    dsm5Code: '300.02', dsm5Name: 'Generalized Anxiety Disorder',
+    description: 'Persistent excessive uncontrollable worry across multiple life domains for ≥3 months, with physiological arousal and functional impairment.',
+    required: ['excessiveWorry', 'restlessness'],
+    supporting: [
+      'aggressiveBehavior', 'fear', 'concentrationReduced', 'irritability',
+      'difficultyFallingAsleep', 'muscleTension', 'excessiveGuilt', 'hopelessness'
+    ],
+    exclusions: ['euphoria', 'grandiosity', 'auditoryHallucinations'],
+    contradictory: ['euphoria'],
+    minRequired: 2, minSupporting: 2, minDurationDays: 90, durationLabel: '≥3 months',
+    minSeverity: 2, severityLabel: 'Moderate',
+    differential: ['6B01', '6B04', '6A70'],
+    specifiers: ['With panic attacks', 'With significant functional impairment'],
+  },
+  {
+    code: '6B01', name: 'Panic Disorder',
+    dsm5Code: '300.01', dsm5Name: 'Panic Disorder',
+    description: 'Recurrent unexpected panic attacks with ≥1 month of anticipatory anxiety and/or maladaptive behavioural change.',
+    required: ['panicAttacks'],
+    supporting: ['fear', 'restlessness', 'aggressiveBehavior', 'excessiveWorry', 'socialAnxiety', 'moodSwings'],
+    exclusions: [],
+    contradictory: [],
+    minRequired: 1, minSupporting: 1, minDurationDays: 30, durationLabel: 'Recurrent attacks + ≥1 month anticipatory anxiety',
+    minSeverity: 2, severityLabel: 'Moderate',
+    differential: ['6B00', '6B04', '6A70'],
+    specifiers: ['With agoraphobia'],
+  },
+  {
+    code: '6B02', name: 'Agoraphobia',
+    dsm5Code: '300.22', dsm5Name: 'Agoraphobia',
+    description: 'Marked fear or anxiety about ≥2 agoraphobic situations (public transport, open spaces, enclosed spaces, crowds, being outside home alone). Situations are avoided or endured with intense anxiety. ≥6 months.',
+    required: ['fear', 'socialAnxiety'],
+    supporting: [
+      'panicAttacks', 'excessiveWorry', 'socialWithdrawal', 'restlessness',
+      'activityReduced', 'concentrationReduced'
+    ],
+    exclusions: [],
+    contradictory: [],
+    minRequired: 2, minSupporting: 1, minDurationDays: 180, durationLabel: '≥6 months',
+    minSeverity: 2, severityLabel: 'Moderate',
+    differential: ['6B01', '6B04', '6B00'],
+    specifiers: ['With panic disorder'],
+  },
+  {
+    code: '6B04', name: 'Social Anxiety Disorder',
+    dsm5Code: '300.23', dsm5Name: 'Social Anxiety Disorder',
+    description: 'Marked excessive fear of social situations involving scrutiny by others, ≥6 months.',
+    required: ['socialAnxiety', 'fear'],
+    supporting: ['restlessness', 'aggressiveBehavior', 'socialWithdrawal', 'excessiveWorry', 'panicAttacks'],
+    exclusions: [],
+    contradictory: [],
+    minRequired: 2, minSupporting: 1, minDurationDays: 180, durationLabel: '≥6 months',
+    minSeverity: 2, severityLabel: 'Moderate',
+    differential: ['6B00', '6B01', '6A70'],
+    specifiers: ['Performance-only subtype'],
+  },
+  {
+    code: '6B05', name: 'Specific Phobia',
+    dsm5Code: '300.29', dsm5Name: 'Specific Phobia',
+    description: 'Marked, disproportionate fear or anxiety about a specific object or situation (e.g., animals, heights, blood, flying) that is actively avoided or endured with intense distress. ≥6 months.',
+    required: ['fear'],
+    supporting: [
+      'panicAttacks', 'socialWithdrawal', 'excessiveWorry', 'restlessness', 'activityReduced'
+    ],
+    exclusions: [],
+    contradictory: [],
+    minRequired: 1, minSupporting: 1, minDurationDays: 180, durationLabel: '≥6 months',
+    minSeverity: 2, severityLabel: 'Moderate',
+    differential: ['6B04', '6B01', '6B02'],
+    specifiers: ['Animal type', 'Natural environment type', 'Blood-injection-injury type', 'Situational type', 'Other type'],
+  },
+  {
+    code: '6B06', name: 'Separation Anxiety Disorder',
+    dsm5Code: '309.21', dsm5Name: 'Separation Anxiety Disorder',
+    description: 'Developmentally inappropriate and excessive fear or anxiety concerning separation from attachment figures. In adults, ≥6 months; in children, ≥4 weeks.',
+    required: ['fear', 'excessiveWorry'],
+    supporting: [
+      'socialAnxiety', 'panicAttacks', 'nightmares', 'difficultyFallingAsleep',
+      'socialWithdrawal', 'depressedMood', 'restlessness'
+    ],
+    exclusions: [],
+    contradictory: [],
+    minRequired: 2, minSupporting: 1, minDurationDays: 28, durationLabel: '≥4 weeks (children) / ≥6 months (adults)',
+    minSeverity: 2, severityLabel: 'Moderate',
+    differential: ['6B00', '6B04', '6B41'],
+    specifiers: [],
+  },
+  {
+    code: '6B07', name: 'Selective Mutism',
+    dsm5Code: '312.23', dsm5Name: 'Selective Mutism',
+    description: 'Consistent failure to speak in specific social situations where speech is expected despite speaking in other situations. Interferes with educational or social functioning. ≥1 month.',
+    required: ['socialAnxiety', 'speechMuted'],
+    supporting: [
+      'socialWithdrawal', 'fear', 'restlessness', 'constrictedAffect'
+    ],
+    exclusions: ['auditoryHallucinations', 'delusions', 'speechDisorganized'],
+    contradictory: [],
+    minRequired: 2, minSupporting: 1, minDurationDays: 30, durationLabel: '≥1 month (not limited to first month of school)',
+    minSeverity: 2, severityLabel: 'Moderate',
+    differential: ['6B04', '6A02', '6A00'],
+    specifiers: [],
+  },
+  {
+    code: '6B03', name: 'Specific Phobia',
+    dsm5Code: 'N/A', dsm5Name: 'N/A',
+    description: 'Marked and excessive fear or anxiety reliably provoked by a specific object or situation (e.g., flying, heights, animals, blood-injection-injury, specific situations) that is actively avoided or endured with intense anxiety, causing significant functional impairment.',
+    required: ["fearOfSpecificStimulus","avoidanceBehaviour"],
+    supporting: ["panicLikeReactionsToStimulus","anticipatoryAnxiety","reassuranceSeeking"],
+    exclusions: [],
+    contradictory: [],
+    minRequired: 2, minSupporting: 1, minDurationDays: 180, durationLabel: '≥6 months',
+    minSeverity: 2, severityLabel: 'Moderate',
+    differential: ["6B04","6B02"],
+    specifiers: ["Mild","Severe","Animal type","Natural environment type","Blood-injection-injury type","Situational type","Other type"]
+  },
+  {
+    code: '6B0Y', name: 'Other Specified Anxiety Disorder',
+    dsm5Code: 'N/A', dsm5Name: 'N/A',
+    description: 'Anxiety disorder with significant anxiety symptoms that cause distress or functional impairment but do not meet full criteria for a specific anxiety disorder category; the clinician specifies the reason.',
+    required: ["anxietySymptoms"],
+    supporting: ["avoidance","functionalImpairment"],
+    exclusions: [],
+    contradictory: [],
+    minRequired: 1, minSupporting: 1, minDurationDays: 30, durationLabel: 'Clinically significant duration',
+    minSeverity: 1, severityLabel: 'Mild to Moderate',
+    differential: ["6B00"],
+    specifiers: []
+  },
+  {
+    code: '6B0Z', name: 'Anxiety Disorder, Unspecified',
+    dsm5Code: 'N/A', dsm5Name: 'N/A',
+    description: 'Anxiety disorder where insufficient information is available to make a more specific diagnosis.',
+    required: ["anxietySymptoms"],
+    supporting: [],
+    exclusions: [],
+    contradictory: [],
+    minRequired: 1, minSupporting: 0, minDurationDays: 14, durationLabel: 'Variable',
+    minSeverity: 2, severityLabel: 'Moderate',
+    differential: ["6B00"],
+    specifiers: []
+  }
+];

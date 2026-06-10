@@ -1,0 +1,570 @@
+import { DiagnosisDefinition } from '../../types';
+
+export const SUBSTANCE_DIAGNOSES: DiagnosisDefinition[] = [
+  {
+    code: '6C40', name: 'Alcohol-Induced Psychotic Disorder',
+    dsm5Code: '291.9', dsm5Name: 'Alcohol-Induced Psychotic Disorder',
+    description: 'Prominent hallucinations or delusions developing during or soon after alcohol intoxication or withdrawal.',
+    required: ['alcoholCurrent', 'auditoryHallucinations'],
+    supporting: ['delusions', 'visualHallucinations', 'aggressiveBehavior'],
+    exclusions: [],
+    contradictory: [],
+    minRequired: 2, minSupporting: 0, minDurationDays: 1, durationLabel: 'Substance-induced, transient',
+    minSeverity: 3, severityLabel: 'Severe',
+    differential: ['6A20', '6C90'],
+  },
+  {
+    code: '6C93', name: 'Stimulant Use Disorder (Cocaine)',
+    dsm5Code: '304.20', dsm5Name: 'Stimulant Use Disorder (Cocaine)',
+    description: 'A problematic pattern of cocaine use leading to clinically significant impairment or distress.',
+    required: ['cocaineCurrent'],
+    supporting: ['restlessness', 'irritability', 'activityIncreased', 'euphoria', 'difficultyFallingAsleep', 'aggressiveBehavior', 'paranoia'],
+    exclusions: [],
+    contradictory: [],
+    minRequired: 1, minSupporting: 2, minDurationDays: 365, durationLabel: 'Pattern ≥12 months',
+    minSeverity: 2, severityLabel: 'Moderate',
+    differential: ['6C90', '6A80'],
+    specifiers: ['Mild', 'Moderate', 'Severe', 'In early remission', 'In sustained remission'],
+  },
+  {
+    code: '6C4A', name: 'Amphetamine/Methamphetamine Use Disorder',
+    dsm5Code: '304.40', dsm5Name: 'Stimulant Use Disorder (Amphetamine-type)',
+    description: 'A problematic pattern of amphetamine or methamphetamine use leading to clinically significant impairment or distress.',
+    required: ['stimulantsCurrent'],
+    supporting: ['restlessness', 'irritability', 'activityIncreased', 'difficultyFallingAsleep', 'aggressiveBehavior', 'paranoia', 'delusions'],
+    exclusions: [],
+    contradictory: [],
+    minRequired: 1, minSupporting: 2, minDurationDays: 365, durationLabel: 'Pattern ≥12 months',
+    minSeverity: 2, severityLabel: 'Moderate',
+    differential: ['6C93', '6A80'],
+    specifiers: ['Mild', 'Moderate', 'Severe'],
+  },
+  {
+    code: '6C4B', name: 'Sedative, Hypnotic or Anxiolytic Use Disorder',
+    dsm5Code: '304.10', dsm5Name: 'Sedative, Hypnotic, or Anxiolytic Use Disorder',
+    description: 'A problematic pattern of sedative, hypnotic or anxiolytic use leading to clinically significant impairment or distress.',
+    required: ['sedativesCurrent'],
+    supporting: ['memoryImpairment', 'concentrationReduced', 'socialWithdrawal', 'depressedMood', 'difficultyFallingAsleep'],
+    exclusions: [],
+    contradictory: [],
+    minRequired: 1, minSupporting: 2, minDurationDays: 365, durationLabel: 'Pattern ≥12 months',
+    minSeverity: 2, severityLabel: 'Moderate',
+    differential: ['6C90', '6B00'],
+    specifiers: ['Mild', 'Moderate', 'Severe'],
+  },
+  {
+    code: '6C4C', name: 'Hallucinogen Use Disorder',
+    dsm5Code: '304.50', dsm5Name: 'Hallucinogen Use Disorder',
+    description: 'A problematic pattern of hallucinogen use leading to clinically significant impairment or distress.',
+    required: ['hallucinogensCurrent'],
+    supporting: ['visualHallucinations', 'paranoia', 'excessiveWorry', 'socialWithdrawal', 'depressedMood'],
+    exclusions: [],
+    contradictory: [],
+    minRequired: 1, minSupporting: 1, minDurationDays: 365, durationLabel: 'Pattern ≥12 months',
+    minSeverity: 2, severityLabel: 'Moderate',
+    differential: ['6A20', '6A70'],
+    specifiers: ['Mild', 'Moderate', 'Severe'],
+  },
+  {
+    code: '6C4D', name: 'Inhalant Use Disorder',
+    dsm5Code: '304.60', dsm5Name: 'Inhalant Use Disorder',
+    description: 'A problematic pattern of inhalant use leading to clinically significant impairment or distress.',
+    required: ['substanceCraving'],
+    supporting: ['memoryImpairment', 'concentrationReduced', 'socialWithdrawal', 'depressedMood', 'aggressiveBehavior'],
+    exclusions: [],
+    contradictory: [],
+    minRequired: 1, minSupporting: 2, minDurationDays: 365, durationLabel: 'Pattern ≥12 months',
+    minSeverity: 2, severityLabel: 'Moderate',
+    differential: ['6C90', '6D70'],
+    specifiers: ['Mild', 'Moderate', 'Severe'],
+  },
+  {
+    code: '6C4E', name: 'Phencyclidine/Ketamine Use Disorder',
+    dsm5Code: '304.90', dsm5Name: 'Other Hallucinogen Use Disorder (Phencyclidine)',
+    description: 'A problematic pattern of phencyclidine (PCP) or ketamine use leading to clinically significant impairment or distress.',
+    required: ['substanceCraving'],
+    supporting: ['aggressiveBehavior', 'auditoryHallucinations', 'visualHallucinations', 'delusions', 'memoryImpairment'],
+    exclusions: [],
+    contradictory: [],
+    minRequired: 1, minSupporting: 2, minDurationDays: 365, durationLabel: 'Pattern ≥12 months',
+    minSeverity: 2, severityLabel: 'Moderate',
+    differential: ['6A20', '6C4C'],
+  },
+  {
+    code: '6C94', name: 'Tobacco Use Disorder',
+    dsm5Code: '305.1', dsm5Name: 'Tobacco Use Disorder',
+    description: 'A problematic pattern of tobacco use leading to clinically significant impairment or distress.',
+    required: ['tobaccoCurrent'],
+    supporting: ['irritability', 'restlessness', 'concentrationReduced', 'excessiveWorry'],
+    exclusions: [],
+    contradictory: [],
+    minRequired: 1, minSupporting: 1, minDurationDays: 365, durationLabel: 'Pattern ≥12 months',
+    minSeverity: 1, severityLabel: 'Mild–Moderate',
+    differential: [],
+    specifiers: ['Mild', 'Moderate', 'Severe', 'In early remission', 'In sustained remission'],
+  },
+  {
+    code: '6C95', name: 'Gaming Disorder',
+    dsm5Code: 'N/A', dsm5Name: 'Internet Gaming Disorder (Condition for Further Study)',
+    description: 'A pattern of persistent or recurrent gaming behaviour manifested by impaired control, increasing priority given to gaming, and continuation despite negative consequences.',
+    required: ['gamingLossOfControl'],
+    supporting: ['gamingSchoolWorkImpact', 'gamingRelationshipImpact', 'socialWithdrawal', 'difficultyFallingAsleep', 'activityReduced', 'concentrationReduced'],
+    exclusions: [],
+    contradictory: [],
+    minRequired: 1, minSupporting: 2, minDurationDays: 365, durationLabel: 'Pattern ≥12 months',
+    minSeverity: 2, severityLabel: 'Moderate',
+    differential: ['6C96', '6A70', '6A60'],
+    specifiers: ['Predominantly online', 'Predominantly offline'],
+  },
+  {
+    code: '6C96', name: 'Gambling Disorder',
+    dsm5Code: '312.31', dsm5Name: 'Gambling Disorder',
+    description: 'Persistent and recurrent problematic gambling behaviour leading to clinically significant impairment or distress.',
+    required: ['gamblingProblematic'],
+    supporting: ['gamblingLossOfControl', 'gamblingFinancialProblems', 'gamblingRelationshipProblems', 'restlessness', 'irritability', 'depressedMood', 'excessiveWorry'],
+    exclusions: [],
+    contradictory: [],
+    minRequired: 1, minSupporting: 2, minDurationDays: 365, durationLabel: 'Pattern ≥12 months',
+    minSeverity: 2, severityLabel: 'Moderate',
+    differential: ['6A80', '6C95'],
+    specifiers: ['Episodic', 'Persistent', 'In early remission', 'In sustained remission'],
+  },
+  {
+  code: '6C20.0',
+  name: 'Alcohol dependence',
+  dsm5Code: '303.90',
+  dsm5Name: 'Alcohol Use Disorder, Moderate/Severe',
+  description: 'A disorder of regulation of alcohol use arising from repeated or continuous use of alcohol, with impaired control and physiological features.',
+  required: [
+    'alcoholCurrent'
+  ],
+  supporting: [
+    'lossOfControl',
+    'tolerance',
+    'withdrawal',
+    'socialWithdrawal',
+    'functionalWorkImpaired'
+  ],
+  exclusions: [],
+  contradictory: [],
+  minRequired: 1,
+  minSupporting: 2,
+  minDurationDays: 365,
+  durationLabel: 'Pattern ≥12 months',
+  minSeverity: 2,
+  severityLabel: 'Moderate',
+  differential: [
+    '6C20.1'
+  ],
+  specifiers: [
+    'Currently using',
+    'In early remission',
+    'In sustained remission'
+  ]
+},
+  {
+  code: '6C20.1',
+  name: 'Harmful pattern of alcohol use',
+  dsm5Code: '303.90',
+  dsm5Name: 'Alcohol Use Disorder, Mild',
+  description: 'A pattern of alcohol use that has caused clinically significant damage to a person’s physical or mental health.',
+  required: [
+    'alcoholCurrent'
+  ],
+  supporting: [
+    'socialWithdrawal',
+    'functionalWorkImpaired'
+  ],
+  exclusions: [
+    '6C20.0'
+  ],
+  contradictory: [],
+  minRequired: 1,
+  minSupporting: 1,
+  minDurationDays: 365,
+  durationLabel: 'Pattern ≥12 months',
+  minSeverity: 1,
+  severityLabel: 'Mild',
+  differential: [
+    '6C20.0'
+  ],
+  specifiers: []
+},
+  {
+  code: '6C20.2',
+  name: 'Alcohol intoxication',
+  dsm5Code: '291.89',
+  dsm5Name: 'Alcohol Intoxication',
+  description: 'Transient condition developing during or shortly after the consumption of alcohol, with disturbances in consciousness, cognition, or behaviour.',
+  required: [
+    'alcoholCurrent'
+  ],
+  supporting: [
+    'slurredSpeech',
+    'incoordination'
+  ],
+  exclusions: [],
+  contradictory: [],
+  minRequired: 1,
+  minSupporting: 1,
+  minDurationDays: 1,
+  durationLabel: 'Transient',
+  minSeverity: 1,
+  severityLabel: 'Mild',
+  differential: [],
+  specifiers: []
+},
+  {
+  code: '6C20.3',
+  name: 'Alcohol withdrawal',
+  dsm5Code: '291.81',
+  dsm5Name: 'Alcohol Withdrawal',
+  description: 'Symptoms occurring upon cessation or reduction of heavy, prolonged alcohol use.',
+  required: [
+    'alcoholCurrent'
+  ],
+  supporting: [
+    'tremor',
+    'insomnia',
+    'nausea',
+    'anxiety'
+  ],
+  exclusions: [],
+  contradictory: [],
+  minRequired: 1,
+  minSupporting: 2,
+  minDurationDays: 1,
+  durationLabel: 'Acute',
+  minSeverity: 2,
+  severityLabel: 'Moderate',
+  differential: [],
+  specifiers: []
+},
+  {
+  code: '6C24',
+  name: 'Sedative or hypnotic-related disorder',
+  dsm5Code: '304.10',
+  dsm5Name: 'Sedative, Hypnotic, or Anxiolytic-Related Disorders',
+  description: 'Disorders resulting from the use of sedatives, hypnotics, or anxiolytics.',
+  required: [
+    'sedativesCurrent'
+  ],
+  supporting: [],
+  exclusions: [],
+  contradictory: [],
+  minRequired: 1,
+  minSupporting: 0,
+  minDurationDays: 0,
+  durationLabel: 'Variable',
+  minSeverity: 1,
+  severityLabel: 'Variable',
+  differential: [],
+  specifiers: []
+},
+  {
+  code: '6C25',
+  name: 'Cocaine-related disorder',
+  dsm5Code: '304.20',
+  dsm5Name: 'Stimulant Use Disorder (Cocaine)',
+  description: 'Disorders resulting from the use of cocaine.',
+  required: [
+    'cocaineCurrent'
+  ],
+  supporting: [],
+  exclusions: [],
+  contradictory: [],
+  minRequired: 1,
+  minSupporting: 0,
+  minDurationDays: 0,
+  durationLabel: 'Variable',
+  minSeverity: 1,
+  severityLabel: 'Variable',
+  differential: [],
+  specifiers: []
+},
+  {
+  code: '6C26',
+  name: 'Stimulant-related disorder',
+  dsm5Code: '304.40',
+  dsm5Name: 'Stimulant Use Disorder',
+  description: 'Disorders resulting from the use of stimulants.',
+  required: [
+    'stimulantsCurrent'
+  ],
+  supporting: [],
+  exclusions: [],
+  contradictory: [],
+  minRequired: 1,
+  minSupporting: 0,
+  minDurationDays: 0,
+  durationLabel: 'Variable',
+  minSeverity: 1,
+  severityLabel: 'Variable',
+  differential: [],
+  specifiers: []
+},
+  {
+  code: '6C27',
+  name: 'Caffeine-related disorder',
+  dsm5Code: 'N/A',
+  dsm5Name: 'Caffeine-Related Disorders',
+  description: 'Disorders resulting from the use of caffeine.',
+  required: [
+    'caffeineCurrent'
+  ],
+  supporting: [],
+  exclusions: [],
+  contradictory: [],
+  minRequired: 1,
+  minSupporting: 0,
+  minDurationDays: 0,
+  durationLabel: 'Variable',
+  minSeverity: 1,
+  severityLabel: 'Variable',
+  differential: [],
+  specifiers: []
+},
+  {
+  code: '6C28',
+  name: 'Hallucinogen-related disorder',
+  dsm5Code: '304.50',
+  dsm5Name: 'Hallucinogen Use Disorder',
+  description: 'Disorders resulting from the use of hallucinogens.',
+  required: [
+    'hallucinogensCurrent'
+  ],
+  supporting: [],
+  exclusions: [],
+  contradictory: [],
+  minRequired: 1,
+  minSupporting: 0,
+  minDurationDays: 0,
+  durationLabel: 'Variable',
+  minSeverity: 1,
+  severityLabel: 'Variable',
+  differential: [],
+  specifiers: []
+},
+  {
+  code: '6C29',
+  name: 'Nicotine-related disorder',
+  dsm5Code: '305.1',
+  dsm5Name: 'Tobacco Use Disorder',
+  description: 'Disorders resulting from the use of nicotine.',
+  required: [
+    'tobaccoCurrent'
+  ],
+  supporting: [],
+  exclusions: [],
+  contradictory: [],
+  minRequired: 1,
+  minSupporting: 0,
+  minDurationDays: 0,
+  durationLabel: 'Variable',
+  minSeverity: 1,
+  severityLabel: 'Variable',
+  differential: [],
+  specifiers: []
+},
+  {
+  code: '6C2A',
+  name: 'Volatile inhalant-related disorder',
+  dsm5Code: '304.60',
+  dsm5Name: 'Inhalant Use Disorder',
+  description: 'Disorders resulting from the use of volatile inhalants.',
+  required: [
+    'substanceUse'
+  ],
+  supporting: [],
+  exclusions: [],
+  contradictory: [],
+  minRequired: 1,
+  minSupporting: 0,
+  minDurationDays: 0,
+  durationLabel: 'Variable',
+  minSeverity: 1,
+  severityLabel: 'Variable',
+  differential: [],
+  specifiers: []
+},
+  {
+  code: '6C2B',
+  name: 'MDMA-related disorder',
+  dsm5Code: '304.40',
+  dsm5Name: 'Other Hallucinogen Use Disorder',
+  description: 'Disorders resulting from the use of MDMA.',
+  required: [
+    'substanceUse'
+  ],
+  supporting: [],
+  exclusions: [],
+  contradictory: [],
+  minRequired: 1,
+  minSupporting: 0,
+  minDurationDays: 0,
+  durationLabel: 'Variable',
+  minSeverity: 1,
+  severityLabel: 'Variable',
+  differential: [],
+  specifiers: []
+},
+  {
+  code: '6C2C',
+  name: 'Dissociative drug-related disorder',
+  dsm5Code: '304.90',
+  dsm5Name: 'Other Hallucinogen Use Disorder (Phencyclidine)',
+  description: 'Disorders resulting from the use of dissociative drugs.',
+  required: [
+    'substanceUse'
+  ],
+  supporting: [],
+  exclusions: [],
+  contradictory: [],
+  minRequired: 1,
+  minSupporting: 0,
+  minDurationDays: 0,
+  durationLabel: 'Variable',
+  minSeverity: 1,
+  severityLabel: 'Variable',
+  differential: [],
+  specifiers: []
+},
+  {
+  code: '6C2D',
+  name: 'Multiple specified substances',
+  dsm5Code: '304.90',
+  dsm5Name: 'Other (or Unknown) Substance Use Disorder',
+  description: 'Disorders resulting from the use of multiple specified psychoactive substances.',
+  required: [
+    'substanceUse'
+  ],
+  supporting: [],
+  exclusions: [],
+  contradictory: [],
+  minRequired: 1,
+  minSupporting: 0,
+  minDurationDays: 0,
+  durationLabel: 'Variable',
+  minSeverity: 1,
+  severityLabel: 'Variable',
+  differential: [],
+  specifiers: []
+},
+  {
+  code: '6C2E',
+  name: 'Other specified psychoactive substance',
+  dsm5Code: '304.90',
+  dsm5Name: 'Other (or Unknown) Substance Use Disorder',
+  description: 'Disorders resulting from the use of other specified psychoactive substances.',
+  required: [
+    'substanceUse'
+  ],
+  supporting: [],
+  exclusions: [],
+  contradictory: [],
+  minRequired: 1,
+  minSupporting: 0,
+  minDurationDays: 0,
+  durationLabel: 'Variable',
+  minSeverity: 1,
+  severityLabel: 'Variable',
+  differential: [],
+  specifiers: []
+},
+  {
+  code: '6C50',
+  name: 'Gaming disorder',
+  dsm5Code: 'N/A',
+  dsm5Name: 'Internet Gaming Disorder',
+  description: 'Pattern of persistent or recurrent gaming behaviour manifested by impaired control and increasing priority given to gaming.',
+  required: [
+    'gamingLossOfControl'
+  ],
+  supporting: [
+    'gamingSchoolWorkImpact',
+    'gamingRelationshipImpact',
+    'socialWithdrawal',
+    'difficultyFallingAsleep',
+    'activityReduced',
+    'concentrationReduced'
+  ],
+  exclusions: [],
+  contradictory: [],
+  minRequired: 1,
+  minSupporting: 2,
+  minDurationDays: 365,
+  durationLabel: 'Pattern ≥12 months',
+  minSeverity: 2,
+  severityLabel: 'Moderate',
+  differential: [
+    '6A70'
+  ],
+  specifiers: [
+    'Predominantly online',
+    'Predominantly offline'
+  ]
+},
+  {
+  code: '6C51',
+  name: 'Hazardous gaming',
+  dsm5Code: 'N/A',
+  dsm5Name: 'Hazardous gaming',
+  description: 'A pattern of gaming that appreciably increases the risk of harmful physical or mental health consequences.',
+  required: [
+    'gamingProblematic'
+  ],
+  supporting: [],
+  exclusions: [],
+  contradictory: [],
+  minRequired: 1,
+  minSupporting: 0,
+  minDurationDays: 0,
+  durationLabel: 'Variable',
+  minSeverity: 1,
+  severityLabel: 'Mild',
+  differential: [],
+  specifiers: []
+},
+  {
+  code: '6C5Y',
+  name: 'Other specified disorder due to addictive behaviours',
+  dsm5Code: 'N/A',
+  dsm5Name: 'Other specified disorder due to addictive behaviours',
+  description: 'A disorder characterised by a pattern of addictive behaviour other than gambling or gaming.',
+  required: [
+    'addictiveBehavior'
+  ],
+  supporting: [],
+  exclusions: [],
+  contradictory: [],
+  minRequired: 1,
+  minSupporting: 0,
+  minDurationDays: 0,
+  durationLabel: 'Variable',
+  minSeverity: 1,
+  severityLabel: 'Variable',
+  differential: [],
+  specifiers: []
+},
+  {
+  code: '6C5Z',
+  name: 'Disorder due to addictive behaviours, unspecified',
+  dsm5Code: 'N/A',
+  dsm5Name: 'Disorder due to addictive behaviours, unspecified',
+  description: 'Symptoms of an addictive behaviour disorder that cause impairment but do not meet full criteria.',
+  required: [
+    'addictiveBehavior'
+  ],
+  supporting: [],
+  exclusions: [],
+  contradictory: [],
+  minRequired: 1,
+  minSupporting: 0,
+  minDurationDays: 0,
+  durationLabel: 'Variable',
+  minSeverity: 1,
+  severityLabel: 'Variable',
+  differential: [],
+  specifiers: []
+}
+];
